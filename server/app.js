@@ -3,9 +3,15 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const app = express();
 const PORT = 5000;
+<<<<<<< HEAD
 const dotenv = require('dotenv');
 dotenv.config();
 
+=======
+
+const dotenv = require('dotenv');
+dotenv.config();
+>>>>>>> bcc360c7224610bd67e7438d8bed4868d2057f5c
 // Middleware
 app.use(cors());
 app.use(express.json());
