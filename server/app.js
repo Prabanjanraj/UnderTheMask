@@ -13,7 +13,7 @@ app.use(express.urlencoded({ extended: true }));
 // MongoDB connection
 const Mongo_connect = process.env.MONGO_URI;
 
-mongoose.connect(`${Mongo_connect}/underthemask`, {
+mongoose.connect(process.env.MONGO_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })

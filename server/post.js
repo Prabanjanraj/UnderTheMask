@@ -9,6 +9,7 @@ const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const Post = require('./postSchema');
 dotenv.config();
 
+
 const { authenticateJWT } = require("./authMiddleware"); 
 router.use(authenticateJWT);
 
