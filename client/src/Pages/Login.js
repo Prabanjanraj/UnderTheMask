@@ -3,6 +3,8 @@ import React, { useEffect, useState, useCallback } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './styles/Login.css';
+import dotevenv from 'dotenv';
+dotevenv.config();
 
 const Login = () => {
   const [username, setUsername] = useState('');
@@ -34,7 +36,7 @@ const Login = () => {
     setError('');
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/login', {
+      const res = await axios.post('${process.env.REACT_APP_API_URL}/api/auth/login', {
         username,
         password,
       });
@@ -63,7 +65,7 @@ const Login = () => {
     setError('');
 
     try {
-      const res = await axios.post('http://localhost:5000/api/auth/google', {
+      const res = await axios.post('${process.env.REACT_APP_API_URL}/api/auth/google', {
         token: credentialResponse.credential,
       });
 
@@ -100,7 +102,7 @@ const Login = () => {
     const initializeGoogleSignIn = () => {
       if (window.google && window.google.accounts && window.google.accounts.id) {
         window.google.accounts.id.initialize({
-          client_id: "342679792210-4tknbaglel4kh4mje9et9eddvucvijcf.apps.googleusercontent.com",
+          client_id: process.env.GOOGLE_CLIENT_ID,
           callback: handleGoogleLogin,
         });
 

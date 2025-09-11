@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./styles/FlagDashboard.css"; // We'll create this CSS file
+import dotenv from 'dotenv';
+dotenv.config();
 
 export default function FlagDashboard() {
   const [posts, setPosts] = useState([]);
@@ -22,7 +24,7 @@ export default function FlagDashboard() {
     // Load reported posts
     setLoading(true);
     axios
-      .get("http://localhost:5000/api/posts/reported", {
+      .get('${process.env.REACT_APP_API_URL}/api/posts/reported', {
     headers: { Authorization: `Bearer ${token}` }
   })
       .then((res) => {
@@ -43,7 +45,7 @@ export default function FlagDashboard() {
   const deletePost = async (id) => {
     if (!window.confirm("Are you sure you want to delete this post?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/posts/${id}`, {
+      await axios.delete(`${process.env.REACT_APP_API_URL}/api/posts/${id}`, {
     headers: { Authorization: `Bearer ${token}` }
   });
       setPosts(posts.filter((p) => p._id !== id));
@@ -55,7 +57,7 @@ export default function FlagDashboard() {
 
   const dismissReports = async (id) => {
     try {
-      await axios.put(`http://localhost:5000/api/posts/${id}/dismiss-reports`, {
+      await axios.put(`${process.env.REACT_APP_API_URL}/api/posts/${id}/dismiss-reports`, {
     headers: { Authorization: `Bearer ${token}` }
   });
       setPosts(posts.filter((p) => p._id !== id));

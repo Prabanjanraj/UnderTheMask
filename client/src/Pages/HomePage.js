@@ -4,6 +4,9 @@ import axios from "axios";
 import profileBg from "./p4.jpg";
 import "./styles/HomePage.css";
 
+import dotevenv from 'dotenv';
+dotevenv.config();
+
 function HomePage() {
   // ─── State ────────────────────────────────────────────────────────────────
   const [drawerOpen,      setDrawerOpen]      = useState(false);
@@ -79,7 +82,7 @@ function HomePage() {
   const fetchPosts = async (pageNumber = 1, filterValue = "") => {
   try {
     const res = await axios.get(
-      `http://localhost:5000/api/posts?page=${pageNumber}&limit=50&filter=${filterValue}`, {
+      `${process.env.REACT_APP_API_URL}/api/posts?page=${pageNumber}&limit=50&filter=${filterValue}`, {
     headers: { Authorization: `Bearer ${token}` }
   }
     );
@@ -118,7 +121,7 @@ useEffect(() => {
       formData.append("type",     type);
       if (image) formData.append("image", image);
 
-      await axios.post("http://localhost:5000/api/posts/create", formData, {
+      await axios.post('${process.env.REACT_APP_API_URL}/api/posts/create', formData, {
         headers: { "Content-Type": "multipart/form-data" },
       }, {
     headers: { Authorization: `Bearer ${token}` }
@@ -145,7 +148,7 @@ useEffect(() => {
         return;
       }
       const res = await axios.put(
-        `http://localhost:5000/api/posts/${postId}/reaction`,
+        `${process.env.REACT_APP_API_URL}/api/posts/${postId}/reaction`,
         { reactionType: isReport ? null : reactionType, username: user.username, report: isReport }, {
     headers: { Authorization: `Bearer ${token}` }
   }
@@ -173,7 +176,7 @@ useEffect(() => {
       <ul className="drawer-list">
         <li className="drawer-item" onClick={() => { setActiveDialog("profile"); setDrawerOpen(false); }}>👤 Profile</li>
         <li className="drawer-item" onClick={() => { setActiveDialog("about");   setDrawerOpen(false); }}>ℹ️ About</li>
-        {user?.email === "prabanjan2212053@ssn.edu.in" && (
+        {user?.email === process.env.ADMIN_EMAIL && (
           <li className="drawer-item" onClick={() => { navigate("/admin/flags"); setDrawerOpen(false); }}>
             🚩 Flag Dashboard
           </li>
@@ -257,7 +260,7 @@ useEffect(() => {
             const submitComment = async (e) => {
               e.preventDefault();
               if (!commentText.trim()) return;
-              await axios.post(`http://localhost:5000/api/posts/${p._id}/comment`, {
+              await axios.post(`${process.env.REACT_APP_API_URL}/api/posts/${p._id}/comment`, {
                 text: commentText,
                 reveal: commentReveal,
                 username: user.username,
@@ -341,7 +344,7 @@ useEffect(() => {
       <div className="feedback-content">
         <h3>Feedback</h3>
         <textarea className="feedback-textarea" value={feedbackText} onChange={(e)=>setFeedbackText(e.target.value)} rows={4} placeholder="Write your feedback here..." required/>
-        <button disabled={!feedbackText.trim()} onClick={async ()=>{ const {username}=JSON.parse(localStorage.getItem("user")); await axios.post("http://localhost:5000/api/feedback",{ username, feedback:feedbackText }, {
+        <button disabled={!feedbackText.trim()} onClick={async ()=>{ const {username}=JSON.parse(localStorage.getItem("user")); await axios.post("${process.env.REACT_APP_API_URL}/api/feedback",{ username, feedback:feedbackText }, {
     headers: { Authorization: `Bearer ${token}` }
   }); alert("Thank you! for your time..."); setShowFeedback(false); setFeedbackText("");}}>
           Submit

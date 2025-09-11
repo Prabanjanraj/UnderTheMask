@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./styles/HallOfFame.css";
 import { useNavigate } from "react-router-dom";
+import dotenv from 'dotenv';
+dotenv.config();
 
 export default function HallOfFame() {
   const [topPosts, setTopPosts] = useState({});
@@ -17,13 +19,13 @@ export default function HallOfFame() {
         const token = localStorage.getItem("token");
 
         const [postsRes, shadowRes, whitenessRes] = await Promise.all([
-          axios.get("http://localhost:5000/api/hall/top", {
+          axios.get("${process.env.REACT_APP_API_URL}/api/hall/top", {
             headers: { Authorization: `Bearer ${token}` }
           }),
-          axios.get("http://localhost:5000/api/hall/shadow", {
+          axios.get("${process.env.REACT_APP_API_URL}/api/hall/shadow", {
             headers: { Authorization: `Bearer ${token}` }
           }),
-          axios.get("http://localhost:5000/api/hall/whiteness", {
+          axios.get("${process.env.REACT_APP_API_URL}/api/hall/whiteness", {
             headers: { Authorization: `Bearer ${token}` }
           })
         ]);

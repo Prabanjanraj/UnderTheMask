@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./styles/AnnouncementPage.css";
 import { useNavigate } from "react-router-dom";
+import dotenv from 'dotenv';
+dotenv.config();
 
 const AnnouncementPage = () => {
   const [announcements, setAnnouncements] = useState([]);
@@ -30,7 +32,7 @@ const AnnouncementPage = () => {
   const fetchAnnouncements = async () => {
     try {
       setLoading(true);
-      const res = await axios.get("http://localhost:5000/api/announcement/gt" , {
+      const res = await axios.get('${process.env.REACT_APP_API_URL}/api/announcement/gt' , {
     headers: { Authorization: `Bearer ${token}` }
   });
       setAnnouncements(res.data);
@@ -51,7 +53,7 @@ const AnnouncementPage = () => {
 
     try {
       setError("");
-      await axios.post("http://localhost:5000/api/announcement/pt", form, {
+      await axios.post('${process.env.REACT_APP_API_URL}/api/announcement/pt', form, {
     headers: { Authorization: `Bearer ${token}` }
   });
       setForm({ title: "", description: "", imageurl: "" });
@@ -66,7 +68,7 @@ const AnnouncementPage = () => {
     if (!window.confirm("Are you sure you want to delete this announcement?")) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/announcement/dl/${id}`, {
+      await axios.delete(`${process.env.REACT_APP_API_URL}/api/announcement/dl/${id}`, {
     headers: { Authorization: `Bearer ${token}` }
   });
       fetchAnnouncements();
