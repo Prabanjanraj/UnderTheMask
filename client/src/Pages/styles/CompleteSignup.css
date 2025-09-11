@@ -1,0 +1,226 @@
+/* src/Pages/CompleteSignin.css */
+.complete-signin-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.complete-signin-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url('login.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+}
+
+.complete-signin-background::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.complete-signin-card {
+  background: rgba(35, 35, 48, 0.85); /* Semi-transparent dark background */
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 40px;
+  width: 100%;
+  max-width: 500px;
+  border: 1px solid var(--dark-border);
+  z-index: 1;
+  backdrop-filter: blur(10px); /* Glass effect */
+}
+
+.complete-signin-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.complete-signin-header h1 {
+  color: var(--text-primary);
+  margin: 0 0 10px 0;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.complete-signin-header p {
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 16px;
+}
+
+.error-message {
+  background-color: rgba(233, 69, 96, 0.2);
+  color: var(--danger);
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  border: 1px solid var(--danger);
+}
+
+.complete-signin-form {
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  background-color: var(--dark-accent);
+  border: 1px solid var(--dark-border);
+  color: var(--text-primary);
+  border-radius: 6px;
+  font-size: 16px;
+  transition: var(--transition);
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  border-color: var(--dark-highlight);
+  outline: none;
+  box-shadow: var(--glow);
+}
+
+.form-group input:disabled {
+  background-color: var(--dark-hover);
+  cursor: not-allowed;
+}
+
+.form-group input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.password-tip {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 5px;
+}
+
+.gender-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.gender-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 10px;
+  border: 2px solid var(--dark-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  background-color: var(--dark-accent);
+}
+
+.gender-option:hover {
+  border-color: var(--dark-highlight);
+  background-color: var(--dark-hover);
+}
+
+.gender-option.selected {
+  border-color: var(--dark-highlight);
+  background-color: var(--dark-hover);
+  box-shadow: var(--glow);
+}
+
+.gender-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.gender-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.complete-signin-button {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--dark-highlight);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 10px;
+}
+
+.complete-signin-button:hover:not(:disabled) {
+  background-color: var(--dark-accent);
+  box-shadow: var(--glow);
+}
+
+.complete-signin-button:disabled {
+  background-color: var(--dark-border);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.privacy-note {
+  text-align: center;
+  padding: 15px;
+  background-color: var(--dark-accent);
+  border-radius: 8px;
+  margin-top: 20px;
+  border: 1px solid var(--dark-border);
+}
+
+.privacy-note p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 550px) {
+  .complete-signin-card {
+    padding: 30px 25px;
+  }
+  
+  .complete-signin-header h1 {
+    font-size: 24px;
+  }
+  
+  .gender-options {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  .gender-options {
+    grid-template-columns: 1fr;
+  }
+}

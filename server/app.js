@@ -1,25 +1,43 @@
-// server/server.js
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-require('dotenv').config();
-
 const app = express();
+const PORT = 5000;
+
+
+// Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-// Sample route
+// MongoDB connection
+mongoose.connect('mongodb://localhost:27017/underthemask', {
+  useNewUrlParser: true,
+  useUnifiedTopology: true,
+})
+.then(() => console.log('✅ MongoDB connected'))
+.catch((err) => console.error('❌ MongoDB connection error:', err));
+
+// Auth route
+app.use("/api/auth", require("./auth"));
+
+app.use('/api/posts', require('./post'));
+
+const hallOfFameRoutes = require('./hall');
+app.use('/api/hall', hallOfFameRoutes);
+
+app.use("/api/feedback", require("./feedback"));
+
+app.use("/api/announcement", require("./announcement"));
+
+
+
+
+
 app.get('/', (req, res) => {
-  res.send("UnderTheMask API is running");
+  res.send('Server is up and running!');
 });
 
-// DB connect
-mongoose.connect(process.env.MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-}).then(() => console.log("MongoDB connected"))
-  .catch(err => console.log(err));
-
-// Port listen
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(PORT, () => {
+  console.log(`🚀 Server running at http://localhost:${PORT}`);
+});
