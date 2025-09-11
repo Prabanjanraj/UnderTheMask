@@ -2,8 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./styles/HallOfFame.css";
 import { useNavigate } from "react-router-dom";
-import dotenv from 'dotenv';
-dotenv.config();
+
 
 export default function HallOfFame() {
   const [topPosts, setTopPosts] = useState({});

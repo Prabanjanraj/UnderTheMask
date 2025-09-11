@@ -4,8 +4,6 @@ import axios from "axios";
 import profileBg from "./p4.jpg";
 import "./styles/HomePage.css";
 
-import dotevenv from 'dotenv';
-dotevenv.config();
 
 function HomePage() {
   // ─── State ────────────────────────────────────────────────────────────────

@@ -2,8 +2,6 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import "./styles/AnnouncementPage.css";
 import { useNavigate } from "react-router-dom";
-import dotenv from 'dotenv';
-dotenv.config();
 
 const AnnouncementPage = () => {
   const [announcements, setAnnouncements] = useState([]);

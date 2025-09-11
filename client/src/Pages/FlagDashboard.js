@@ -2,8 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "./styles/FlagDashboard.css"; // We'll create this CSS file
-import dotenv from 'dotenv';
-dotenv.config();
+
 
 export default function FlagDashboard() {
   const [posts, setPosts] = useState([]);

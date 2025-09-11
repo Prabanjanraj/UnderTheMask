@@ -3,8 +3,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './styles/CompleteSignup.css';
-import dotenv from 'dotenv';
-dotenv.config();
+
 
 const CompleteSignin = () => {
   const [username, setUsername] = useState('');

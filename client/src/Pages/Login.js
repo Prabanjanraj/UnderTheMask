@@ -3,8 +3,7 @@ import React, { useEffect, useState, useCallback } from 'react';
 import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './styles/Login.css';
-import dotevenv from 'dotenv';
-dotevenv.config();
+
 
 const Login = () => {
   const [username, setUsername] = useState('');
