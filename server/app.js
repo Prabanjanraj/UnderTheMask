@@ -11,7 +11,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // MongoDB connection
-mongoose.connect('mongodb://localhost:27017/underthemask', {
+const Mongo_connect = process.env.MONGO_URI;
+
+mongoose.connect(`${Mongo_connect}/underthemask`, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })

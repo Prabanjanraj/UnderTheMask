@@ -230,7 +230,7 @@ useEffect(() => {
     {user && showPostForm && (
       <form onSubmit={handleCreatePost} className={`post-form ${maskAnim ? 'mask-flip' : ''}`}>
         <textarea className="post-textarea" value={text} onChange={(e) => setText(e.target.value)} placeholder="What's on your mind?" rows={3} />
-        <input type="file" accept=".jpg, .jpeg, .png" onChange={(e) => setImage(e.target.files[0])} />
+        <input type="file" accept=".jpg, .jpeg, .png, .gif" onChange={(e) => setImage(e.target.files[0])} />
         <label>
           <input type="checkbox" checked={reveal} onChange={() => { 
             setReveal(!reveal); setMaskAnim(true); setTimeout(() => setMaskAnim(false), 600);
