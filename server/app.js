@@ -6,7 +6,6 @@ const PORT = 5000;
 
 const dotenv = require('dotenv');
 dotenv.config();
-
 // Middleware
 app.use(cors());
 app.use(express.json());
