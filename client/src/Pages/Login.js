@@ -106,9 +106,8 @@ const Login = () => {
           document.getElementById("googleSignInDiv"),
           {
             theme: "filled_blue",
-            size: "large",
-            width: 400,
-            shape: "rectangular"
+            size: "medium",
+            width: 240,
           }
         );
 

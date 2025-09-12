@@ -217,11 +217,11 @@ useEffect(() => {
         </span>
       ))}
 
-      <div style={{ marginTop:"6px" }}>
+      {/* <div style={{ marginTop:"6px" , display: "flex", gap: "8px" }}>
         <button onClick={() => setFilter("lastweek")}>🗓️ Last Week</button> 
-        <button onClick={() => setFilter("lastmonth")} style={{ marginLeft:"0px" }}>📆 Last Month</button>
+      <button onClick={() => setFilter("lastmonth")} style={{ marginLeft:"0px" }}>📆 Last Month</button>
         <button onClick={() => setFilter("")} style={{ marginLeft:"0px" }}>📋 All Posts</button>
-      </div>
+      </div> */}
     </div>
 
     <button onClick={() => navigate("/halloffame")}>Hall of Fame</button>
@@ -374,17 +374,17 @@ useEffect(() => {
               <h4>ℹ️ About Under-The-Mask</h4>
               <br></br>
               <p>
-  This platform lets students express themselves anonymously – roasts, confessions, memes, doubts, or even those life-changing “Shawarma vs. Biriyani” debates.  
-  Basically, it’s like the backbenchers’ WhatsApp group, but without the risk of screenshots exposing you in class.  
+  This platform lets students express themselves anonymously – roasts, confessions, memes, doubts, or even those life-changing “Hostel tea vs. Canteen coffee” debates.  
+  Basically, it’s like the backbenchers’ WhatsApp group, but without the risk of exposing you in class.  
   <br /><br />
-  Here, you can roast your friends harder than the Chennai sun, confess to eating your roommate’s Maggi at 3 AM, drop memes fresher than the canteen’s samosas (which is not saying much), or finally ask that one doubt you’ve been holding since first year: *“Is attendance real, or just a social construct?”*  
+  Here, you can roast your friends harder than the Chennai sun, confess to eating your roommate’s Maggi at 3 AM, drop memes fresher than the canteen’s samosas (which is not saying much), or finally ask that one doubt you’ve been holding since first year: <i>“Is attendance real, or just a social construct?”</i>  
   <br /><br />
-  And about me? I’m like that one student who never submits assignments but somehow tops the internals.  
-  I live to keep things spicy, filter the chaos, and make sure your deepest confessions don’t reach your crush… unless you want them to 👀.  
+   <i>And about me? Don’t worry about who I am—just worry about when your roast ends up trending here.</i>  I live to keep things spicy, filter the chaos, and make sure your deepest confessions don’t reach your crush… unless you want them to 👀.  
   Think of me as the WiFi in your hostel – unreliable, mysterious, and slightly cursed, but everyone depends on me anyway.  
   <br /><br />
   Welcome aboard. The roast zone is now officially open. 🔥
 </p>
+
 
             </>
           )}

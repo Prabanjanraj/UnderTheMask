@@ -32,6 +32,32 @@
   background: rgba(0, 0, 0, 0.6); /* Dark overlay for better text contrast */
 }
 
+/* Add this to your Login.css file */
+.google-signin-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+}
+
+/* Style the actual Google button */
+.google-signin-button {
+  transform: scale(0.85); /* Makes the button 15% smaller */
+  transform-origin: center;
+}
+
+/* Alternative approach with explicit sizing */
+.google-signin-button {
+  width: 220px !important; /* Force a specific width */
+  height: 40px !important; /* Force a specific height */
+  font-size: 14px !important; /* Adjust text size if needed */
+}
+
+/* If you're using an iframe for Google Sign-In */
+iframe {
+  transform: scale(0.85);
+  transform-origin: center;
+}
+
 .login-card {
   background: var(--dark-secondary);
   border-radius: 12px;
