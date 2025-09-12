@@ -3,7 +3,6 @@ import axios from "axios";
 import "./styles/HallOfFame.css";
 import { useNavigate } from "react-router-dom";
 
-
 export default function HallOfFame() {
   const [topPosts, setTopPosts] = useState({});
   const [shadow, setShadow] = useState(null);
@@ -12,19 +11,25 @@ export default function HallOfFame() {
   const navigate = useNavigate();
 
   useEffect(() => {
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    if (!storedUser) {
+      return navigate("/");
+    }
+  }, [navigate]);
+
+  useEffect(() => {
     async function fetchData() {
       try {
         // Run all requests in parallel
         const token = localStorage.getItem("token");
-
         const [postsRes, shadowRes, whitenessRes] = await Promise.all([
-          axios.get("${process.env.REACT_APP_API_URL}/api/hall/top", {
+          axios.get(`${process.env.REACT_APP_BACKEND_API_URL}/api/hall/top`, {
             headers: { Authorization: `Bearer ${token}` }
           }),
-          axios.get("${process.env.REACT_APP_API_URL}/api/hall/shadow", {
+          axios.get(`${process.env.REACT_APP_BACKEND_API_URL}/api/hall/shadow`, {
             headers: { Authorization: `Bearer ${token}` }
           }),
-          axios.get("${process.env.REACT_APP_API_URL}/api/hall/whiteness", {
+          axios.get(`${process.env.REACT_APP_BACKEND_API_URL}/api/hall/whiteness`, {
             headers: { Authorization: `Bearer ${token}` }
           })
         ]);

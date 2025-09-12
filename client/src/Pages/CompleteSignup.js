@@ -4,7 +4,6 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './styles/CompleteSignup.css';
 
-
 const CompleteSignin = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -28,7 +27,7 @@ const CompleteSignin = () => {
     
     const email = localStorage.getItem('googleEmail');
     try {
-      const res = await axios.post('${process.env.REACT_APP_API_URL}/api/auth/complete-signin', {
+      const res = await axios.post(`${process.env.REACT_APP_BACKEND_API_URL}/api/auth/complete-signin`, {
         email,
         username,
         password,

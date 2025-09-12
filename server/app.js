@@ -3,17 +3,15 @@ const mongoose = require('mongoose');
 const cors = require('cors');
 const app = express();
 const PORT = 5000;
-
 const dotenv = require('dotenv');
 dotenv.config();
+
 // Middleware
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // MongoDB connection
-const Mongo_connect = process.env.MONGO_URI;
-
 mongoose.connect(process.env.MONGO_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
@@ -32,10 +30,6 @@ app.use('/api/hall', hallOfFameRoutes);
 app.use("/api/feedback", require("./feedback"));
 
 app.use("/api/announcement", require("./announcement"));
-
-
-
-
 
 app.get('/', (req, res) => {
   res.send('Server is up and running!');

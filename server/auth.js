@@ -23,8 +23,6 @@ const userSchema = new mongoose.Schema({
 const User = mongoose.model('User', userSchema, 'User');
 
 // JWT Auth Utils
-
-const admin = process.env.ADMIN_EMAIL;
 function signToken(user) {
   return jwt.sign(
     {
@@ -32,7 +30,7 @@ function signToken(user) {
       username: user.username,
       email: user.email,
       anonid: user.anonid,
-      role: user.email === admin ? 'admin' : 'user'
+      role: user.email === process.env.ADMIN_EMAIL ? 'admin' : 'user'
     },
     process.env.JWT_SECRET,
     { expiresIn: "1h" }

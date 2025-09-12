@@ -4,13 +4,13 @@ import axios from 'axios';
 import { useNavigate } from 'react-router-dom';
 import './styles/Login.css';
 
-
 const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+
 
   // 🔑 Setup axios to use token if available
   useEffect(() => {
@@ -35,20 +35,19 @@ const Login = () => {
     setError('');
 
     try {
-      const res = await axios.post('${process.env.REACT_APP_API_URL}/api/auth/login', {
+      const res = await axios.post(`${process.env.REACT_APP_BACKEND_API_URL}/api/auth/login`, {
         username,
         password,
       });
 
       localStorage.setItem('user', JSON.stringify(res.data.user));
       localStorage.setItem("token", res.data.token);
-      console.log(res.data.user);
-      console.log(res.data.token);
+
 
       // ✅ Set axios default header after login
       axios.defaults.headers.common["Authorization"] = `Bearer ${res.data.token}`;
 
-      console.log("User logged in successfully:", res.data.token);
+      console.log("User logged in successfully");
       localStorage.setItem('loginTime', Date.now());
       navigate('/home');
     } catch (err) {
@@ -64,7 +63,7 @@ const Login = () => {
     setError('');
 
     try {
-      const res = await axios.post('${process.env.REACT_APP_API_URL}/api/auth/google', {
+      const res = await axios.post(`${process.env.REACT_APP_BACKEND_API_URL}/api/auth/google`, {
         token: credentialResponse.credential,
       });
 
@@ -73,13 +72,11 @@ const Login = () => {
       if (userExists) {
         localStorage.setItem('user', JSON.stringify(user));
         localStorage.setItem("token", token);
-        console.log(res.data.user);
-      console.log(res.data.token);
 
         // ✅ Set axios default header after Google login
         axios.defaults.headers.common["Authorization"] = `Bearer ${token}`;
 
-        console.log("User logged in successfully:", token);
+        console.log("User logged in successfully via Google");
         localStorage.setItem('loginTime', Date.now());
         navigate('/home');
       } else if (completeSignup) {
@@ -101,7 +98,7 @@ const Login = () => {
     const initializeGoogleSignIn = () => {
       if (window.google && window.google.accounts && window.google.accounts.id) {
         window.google.accounts.id.initialize({
-          client_id: process.env.GOOGLE_CLIENT_ID,
+          client_id: process.env.REACT_APP_GOOGLE_CLIENT_ID,
           callback: handleGoogleLogin,
         });
 

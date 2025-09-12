@@ -9,7 +9,6 @@ const { CloudinaryStorage } = require('multer-storage-cloudinary');
 const Post = require('./postSchema');
 dotenv.config();
 
-
 const { authenticateJWT } = require("./authMiddleware"); 
 router.use(authenticateJWT);
 
@@ -126,7 +125,6 @@ router.put("/:postId/reaction", async (req, res) => {
     }
 
     // Validate input
-    console.log(username);
     if (!username) return res.status(400).json({ error: "Username required" });
     if (!["LOL", "Relatable", "Damn"].includes(reactionType)) {
       return res.status(400).json({ error: "Invalid reaction type" });

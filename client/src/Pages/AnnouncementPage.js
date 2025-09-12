@@ -10,7 +10,8 @@ const AnnouncementPage = () => {
   const [error, setError] = useState("");
   const [user, setUser] = useState(null);
   const navigate = useNavigate();
-  const isAdmin = user?.email === "prabanjan2212053@ssn.edu.in";
+  const isAdmin = user?.email === process.env.REACT_APP_ADMIN_EMAIL;
+  // Get token from localStorage to use in axios requests
   const token = localStorage.getItem("token");
 
   const handleGoHome = () => {
@@ -18,9 +19,13 @@ const AnnouncementPage = () => {
   };
   
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) setUser(JSON.parse(storedUser));
-  }, []);
+    const storedUser = JSON.parse(localStorage.getItem("user"));
+    if (storedUser) setUser(storedUser);
+    if (!storedUser) {
+      // Not admin → kick back to home
+      return navigate("/");
+    }
+  }, [navigate]);
 
   useEffect(() => {
     fetchAnnouncements();
@@ -30,7 +35,7 @@ const AnnouncementPage = () => {
   const fetchAnnouncements = async () => {
     try {
       setLoading(true);
-      const res = await axios.get('${process.env.REACT_APP_API_URL}/api/announcement/gt' , {
+      const res = await axios.get(`${process.env.REACT_APP_BACKEND_API_URL}/api/announcement/gt` , {
     headers: { Authorization: `Bearer ${token}` }
   });
       setAnnouncements(res.data);
@@ -51,7 +56,7 @@ const AnnouncementPage = () => {
 
     try {
       setError("");
-      await axios.post('${process.env.REACT_APP_API_URL}/api/announcement/pt', form, {
+      await axios.post(`${process.env.REACT_APP_BACKEND_API_URL}/api/announcement/pt`, form, {
     headers: { Authorization: `Bearer ${token}` }
   });
       setForm({ title: "", description: "", imageurl: "" });
@@ -66,7 +71,7 @@ const AnnouncementPage = () => {
     if (!window.confirm("Are you sure you want to delete this announcement?")) return;
 
     try {
-      await axios.delete(`${process.env.REACT_APP_API_URL}/api/announcement/dl/${id}`, {
+      await axios.delete(`${process.env.REACT_APP_BACKEND_API_URL}/api/announcement/dl/${id}`, {
     headers: { Authorization: `Bearer ${token}` }
   });
       fetchAnnouncements();

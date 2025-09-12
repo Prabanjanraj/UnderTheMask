@@ -4,7 +4,6 @@ import axios from "axios";
 import profileBg from "./p4.jpg";
 import "./styles/HomePage.css";
 
-
 function HomePage() {
   // ─── State ────────────────────────────────────────────────────────────────
   const [drawerOpen,      setDrawerOpen]      = useState(false);
@@ -33,12 +32,15 @@ function HomePage() {
 
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
+  const isAdmin = user?.email === process.env.REACT_APP_ADMIN_EMAIL;
+
+  
   // ─── Load posts and check session ─────────────────────────────────────────
   useEffect(() => {
     const storedUser = JSON.parse(localStorage.getItem("user"));
-    console.log(user?.password);
     const loginTime  = localStorage.getItem("loginTime");
     const oneHour    = 60 * 60 * 1000;
+    
 
     if (!storedUser || !loginTime || Date.now() - loginTime > oneHour) {
       localStorage.removeItem("user");
@@ -80,7 +82,7 @@ function HomePage() {
   const fetchPosts = async (pageNumber = 1, filterValue = "") => {
   try {
     const res = await axios.get(
-      `${process.env.REACT_APP_API_URL}/api/posts?page=${pageNumber}&limit=50&filter=${filterValue}`, {
+      `${process.env.REACT_APP_BACKEND_API_URL}/api/posts?page=${pageNumber}&limit=50&filter=${filterValue}`, {
     headers: { Authorization: `Bearer ${token}` }
   }
     );
@@ -119,7 +121,7 @@ useEffect(() => {
       formData.append("type",     type);
       if (image) formData.append("image", image);
 
-      await axios.post('${process.env.REACT_APP_API_URL}/api/posts/create', formData, {
+      await axios.post(`${process.env.REACT_APP_BACKEND_API_URL}/api/posts/create`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       }, {
     headers: { Authorization: `Bearer ${token}` }
@@ -146,7 +148,7 @@ useEffect(() => {
         return;
       }
       const res = await axios.put(
-        `${process.env.REACT_APP_API_URL}/api/posts/${postId}/reaction`,
+        `${process.env.REACT_APP_BACKEND_API_URL}/api/posts/${postId}/reaction`,
         { reactionType: isReport ? null : reactionType, username: user.username, report: isReport }, {
     headers: { Authorization: `Bearer ${token}` }
   }
@@ -174,12 +176,12 @@ useEffect(() => {
       <ul className="drawer-list">
         <li className="drawer-item" onClick={() => { setActiveDialog("profile"); setDrawerOpen(false); }}>👤 Profile</li>
         <li className="drawer-item" onClick={() => { setActiveDialog("about");   setDrawerOpen(false); }}>ℹ️ About</li>
-        {user?.email === process.env.ADMIN_EMAIL && (
+        {isAdmin && (
           <li className="drawer-item" onClick={() => { navigate("/admin/flags"); setDrawerOpen(false); }}>
             🚩 Flag Dashboard
           </li>
         )}
-        <li className="drawer-item" onClick={() => { navigate("/admin/announcment"); setDrawerOpen(false); }}>
+        <li className="drawer-item" onClick={() => { navigate("/admin/announcement"); setDrawerOpen(false); }}>
             📢 Announcement
           </li>
         <li className="drawer-item" onClick={handleLogout}>🚪 Logout</li>
@@ -231,7 +233,7 @@ useEffect(() => {
     {user && showPostForm && (
       <form onSubmit={handleCreatePost} className={`post-form ${maskAnim ? 'mask-flip' : ''}`}>
         <textarea className="post-textarea" value={text} onChange={(e) => setText(e.target.value)} placeholder="What's on your mind?" rows={3} />
-        <input type="file" accept=".jpg, .jpeg, .png, .gif" onChange={(e) => setImage(e.target.files[0])} />
+        <input type="file" accept=".jpg, .jpeg, .png" onChange={(e) => setImage(e.target.files[0])} />
         <label>
           <input type="checkbox" checked={reveal} onChange={() => { 
             setReveal(!reveal); setMaskAnim(true); setTimeout(() => setMaskAnim(false), 600);
@@ -258,7 +260,7 @@ useEffect(() => {
             const submitComment = async (e) => {
               e.preventDefault();
               if (!commentText.trim()) return;
-              await axios.post(`${process.env.REACT_APP_API_URL}/api/posts/${p._id}/comment`, {
+              await axios.post(`${process.env.REACT_APP_BACKEND_API_URL}/api/posts/${p._id}/comment`, {
                 text: commentText,
                 reveal: commentReveal,
                 username: user.username,
@@ -342,7 +344,7 @@ useEffect(() => {
       <div className="feedback-content">
         <h3>Feedback</h3>
         <textarea className="feedback-textarea" value={feedbackText} onChange={(e)=>setFeedbackText(e.target.value)} rows={4} placeholder="Write your feedback here..." required/>
-        <button disabled={!feedbackText.trim()} onClick={async ()=>{ const {username}=JSON.parse(localStorage.getItem("user")); await axios.post("${process.env.REACT_APP_API_URL}/api/feedback",{ username, feedback:feedbackText }, {
+        <button disabled={!feedbackText.trim()} onClick={async ()=>{ const {username}=JSON.parse(localStorage.getItem("user")); await axios.post(`${process.env.REACT_APP_BACKEND_API_URL}/api/feedback`,{ username, feedback:feedbackText }, {
     headers: { Authorization: `Bearer ${token}` }
   }); alert("Thank you! for your time..."); setShowFeedback(false); setFeedbackText("");}}>
           Submit

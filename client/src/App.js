@@ -18,7 +18,7 @@ function App() {
         <Route path="/home" element={<HomePage />} />
         <Route path="/halloffame" element={<HallOfFame />} />
         <Route path="/admin/flags" element={<FlagDashboard />} />
-        <Route path="/admin/announcment" element={<AnnouncementPage />} />
+        <Route path="/admin/announcement" element={<AnnouncementPage />} />
       </Routes>
     </Router>
   );
